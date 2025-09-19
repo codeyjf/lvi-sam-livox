@@ -28,7 +28,8 @@ lvi_sam:
   imuGravity: 9.80511
 
   # Extrinsics (lidar -> IMU)
-  extrinsicTrans: [0.04165, 0.02326, -0.0284]
+  # extrinsicTrans: [0.04165, 0.02326, -0.0284] #real livox avia 
+  extrinsicTrans: [0.0, 0.0, 0.0] #simulated livox avia test
   extrinsicRot: [1, 0, 0, 0, 1, 0, 0, 0, 1]
 
   # LOAM feature threshold

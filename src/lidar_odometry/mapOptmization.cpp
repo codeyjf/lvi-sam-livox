@@ -46,6 +46,10 @@ typedef PointXYZIRPYT PointTypePose;
 class mapOptimization : public ParamServer
 {
 public:
+    // 添加轨迹保存相关成员变量
+    bool saveTrajectoryTUM;
+    string trajectoryTUMPath;
+    ofstream trajectoryTUMFile;
     // gtsam
     NonlinearFactorGraph gtSAMgraph;
     Values               initialEstimate;
@@ -195,6 +199,29 @@ public:
             surroundingKeyframeDensity);  // for surrounding key poses of scan-to-map optimization
 
         allocateMemory();
+
+        // 初始化TUM轨迹保存参数
+        nh.param<bool>("saveTrajectoryTUM", saveTrajectoryTUM, true);
+        nh.param<string>("trajectoryTUMPath", trajectoryTUMPath, "/home/yjf/01Project/Compare/lvi_sam_livox_ws/src/LVI-SAM-LIVOX/trajectory_tum.txt");
+        
+        // 创建TUM轨迹文件
+        if (saveTrajectoryTUM) {
+            trajectoryTUMFile.open(trajectoryTUMPath);
+            if (trajectoryTUMFile.is_open()) {
+                trajectoryTUMFile << "# timestamp tx ty tz qx qy qz qw" << endl;
+                ROS_INFO("\033[1;32m TUM trajectory will be saved to: %s \033[0m", trajectoryTUMPath.c_str());
+            } else {
+                ROS_ERROR("Failed to open TUM trajectory file: %s", trajectoryTUMPath.c_str());
+                saveTrajectoryTUM = false;
+            }
+        }
+    }
+
+    ~mapOptimization() {
+        if (trajectoryTUMFile.is_open()) {
+            trajectoryTUMFile.close();
+            ROS_INFO("\033[1;32m TUM trajectory saved successfully! \033[0m");
+        }
     }
 
     void allocateMemory()
@@ -2005,6 +2032,31 @@ public:
         pose_stamped.pose.orientation.w = q.w();
 
         globalPath.poses.push_back(pose_stamped);
+
+        // 新增：保存TUM格式轨迹
+        if (saveTrajectoryTUM && trajectoryTUMFile.is_open()) {
+            // 使用pose_in.time确保时间戳与rosbag一致
+            trajectoryTUMFile << fixed << setprecision(6) << pose_in.time << " "
+                             << setprecision(9) << pose_in.x << " " << pose_in.y << " " << pose_in.z << " "
+                             << q.x() << " " << q.y() << " " << q.z() << " " << q.w() << endl;
+        }
+    }
+
+        // 新增：清空并重写TUM轨迹文件（回环修正时调用）
+    void clearAndRewriteTUMTrajectory() {
+        if (!saveTrajectoryTUM) return;
+        
+        // 关闭当前文件
+        if (trajectoryTUMFile.is_open()) {
+            trajectoryTUMFile.close();
+        }
+        
+        // 重新打开文件（覆盖模式）
+        trajectoryTUMFile.open(trajectoryTUMPath);
+        if (trajectoryTUMFile.is_open()) {
+            trajectoryTUMFile << "# timestamp tx ty tz qx qy qz qw" << endl;
+            ROS_INFO("TUM trajectory file cleared and ready for rewriting after loop closure.");
+        }
     }
 
     void publishFrames()

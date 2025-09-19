@@ -55,16 +55,16 @@ extrinsicRotation: !!opencv-matrix
    rows: 3
    cols: 3
    dt: d
-   data: [-0.00113207, -0.0158688, 0.999873,
-            -0.9999999,  -0.000486594, -0.00113994,
-            0.000504622,  -0.999874,  -0.0158682]
+   data: [ 0.0,  0.0,  1.0,
+          -1.0,  0.0,  0.0,
+          0.0,  -1.0,  0.0 ]  
 
 #Translation from camera frame to imu frame, imu^T_cam
 extrinsicTranslation: !!opencv-matrix
    rows: 3
    cols: 1
    dt: d
-   data: [0.050166, 0.0474116, -0.0312415]
+   data: [ -0.02, 0.0, 0.055]
 
 #feature traker paprameters
 max_cnt: 150            # max feature number in feature tracking

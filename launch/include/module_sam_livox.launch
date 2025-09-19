@@ -18,6 +18,7 @@
     <node pkg="$(arg project)"      type="$(arg project)_visual_loop"         name="$(arg project)_visual_loop"          output="screen"     respawn="true"/>
 
     <!-- Image conversion -->
-    <node pkg="image_transport" type="republish" name="$(arg project)_republish" args="compressed in:=/camera/image_color raw out:=/camera/image_color" output="screen" respawn="true"/>
+    <!-- <node pkg="image_transport" type="republish" name="$(arg project)_republish" args="compressed in:=/camera/image_color raw out:=/camera/image_color" output="screen" respawn="true"/> -->
+    <node pkg="image_transport" type="republish" name="$(arg project)_republish" args="raw in:=/blackflys/image_raw raw out:=/camera/image_color" output="screen" respawn="true"/>
 
 </launch>

@@ -34,7 +34,7 @@ find_package(PCL REQUIRED)
 find_package(OpenCV REQUIRED)
 find_package(Ceres REQUIRED)
 find_package(GTSAM REQUIRED QUIET)
-find_package(Boost REQUIRED COMPONENTS filesystem program_options system timer)
+find_package(Boost REQUIRED COMPONENTS filesystem program_options system timer serialization thread)
 
 
 ######################
@@ -68,6 +68,7 @@ include_directories(
     ${CERES_INCLUDE_DIRS}
     ${Boost_INCLUDE_DIRS}
     ${GTSAM_INCLUDE_DIR}
+    include
 )
 
 link_directories(
