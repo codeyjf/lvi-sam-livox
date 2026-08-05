@@ -35,6 +35,8 @@ find_package(OpenCV REQUIRED)
 find_package(Ceres REQUIRED)
 find_package(GTSAM REQUIRED QUIET)
 find_package(Boost REQUIRED COMPONENTS filesystem program_options system timer serialization thread)
+add_compile_definitions(PTHREAD_STACK_MIN=16384)
+find_package(Boost REQUIRED COMPONENTS thread)
 
 
 ######################

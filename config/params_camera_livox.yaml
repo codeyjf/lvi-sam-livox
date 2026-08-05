@@ -5,8 +5,8 @@ project_name: "lvi_sam"
 
 #common parameters
 imu_topic: "/livox/imu"
-image_topic: "/camera/image_color"
-point_cloud_topic: "lvi_sam/lidar/deskew/cloud_deskewed"
+image_topic: "/blackflys/image_raw"
+point_cloud_topic: "/livox/lidar"
 
 # Lidar Params
 use_lidar: 1                     # whether use depth info from lidar or not
@@ -29,15 +29,15 @@ camera_name: camera
 image_width: 1280
 image_height: 1024
 distortion_parameters:
-   k1: -0.1080
-   k2: 0.1050
-   p1: -1.2872e-04
-   p2: 5.7923e-05
+   k1: 0.0
+   k2: 0.0
+   p1: 0.0
+   p2: 0.0
 projection_parameters:
-   fx: 863.4241
-   fy: 863.4171
-   cx: 640.6808
-   cy: 518.3392
+   fx: 907.9436803454166
+   fy: 907.9436803454166
+   cx: 640.5
+   cy: 512.5
 
 #imu parameters       The more accurate parameters you provide, the worse performance
 acc_n: 0.1          # accelerometer measurement noise standard deviation. imu频率低则应该增大这一项 (test: 200hz:0.1; 500hz:0.02)

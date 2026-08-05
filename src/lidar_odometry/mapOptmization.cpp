@@ -202,7 +202,7 @@ public:
 
         // 初始化TUM轨迹保存参数
         nh.param<bool>("saveTrajectoryTUM", saveTrajectoryTUM, true);
-        nh.param<string>("trajectoryTUMPath", trajectoryTUMPath, "/home/yjf/01Project/Compare/lvi_sam_livox_ws/src/LVI-SAM-LIVOX/trajectory_tum.txt");
+        nh.param<string>("trajectoryTUMPath", trajectoryTUMPath, "/home/yjf/001projects/lvi-sam_ws/trajectory_tum.txt");
         
         // 创建TUM轨迹文件
         if (saveTrajectoryTUM) {
@@ -1965,6 +1965,9 @@ public:
         // 如果检测到回环
         if (aLoopIsClosed == true)
         {
+            // 回环修正后，先清空TUM轨迹文件，再重写修正后的轨迹
+            clearAndRewriteTUMTrajectory();
+
             // clear path
             // 用于updatePath(cloudKeyPoses6D->points[i]);
             globalPath.poses.clear();
